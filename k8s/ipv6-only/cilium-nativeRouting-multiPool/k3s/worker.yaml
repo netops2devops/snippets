@@ -1,0 +1,7 @@
+#=== /etc/rancher/k3s/config.yaml
+#
+---
+server: https://<CONTROLER_IP>:6443
+token: "<NODE_TOKEN>"
+node-labels: 
+  - "node-role.kubernetes.io/worker=worker"

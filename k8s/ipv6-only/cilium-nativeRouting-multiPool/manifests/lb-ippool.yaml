@@ -1,0 +1,14 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumLoadBalancerIPPool
+metadata:
+  name: svc-lb-external-ip
+  labels:
+    lbpool: cilium-lb
+spec:
+  blocks:
+    - cidr: "2001:db8:abcd:1234::/64"
+  allowFirstLastIPs: "No"
+  serviceSelector:
+    matchLabels:
+      advertise: bgp

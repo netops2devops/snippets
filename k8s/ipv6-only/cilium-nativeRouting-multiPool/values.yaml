@@ -1,0 +1,27 @@
+#  Helm values for Cilium >= v1.18.x 
+---
+k8sServiceHost: localhost
+k8sServicePort: 6444
+kubeProxyReplacement: true
+routingMode: native
+ipv4:
+  enabled: false
+ipv6:
+  enabled: true
+bgpControlPlane:
+  enabled: true
+enableIPv6Masquerade: false
+endpointRoutes:
+  enabled: true
+hubble:
+  relay:
+    enabled: true
+ipam:
+  mode: multi-pool
+  operator:
+    autoCreateCiliumPodIPPools:
+      default:
+        ipv6:
+          cidrs:
+          - 2001:db8::/64
+          maskSize: 80

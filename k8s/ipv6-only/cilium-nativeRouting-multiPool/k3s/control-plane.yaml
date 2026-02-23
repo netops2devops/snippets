@@ -1,0 +1,18 @@
+# /etc/rancher/k3s/config.yaml
+# k3s with embedded etcd
+---
+cluster-init: true
+write-kubeconfig-mode: "0644"
+flannel-backend: none
+disable-network-policy: true
+disable-kube-proxy: true
+service-cidr: fd00::/108
+disable:
+  - traefik
+  - servicelb
+tls-san:
+  - ::1
+  - 127.0.0.1
+node-taint:
+  - "node-role.kubernetes.io/control-plane:NoSchedule"
+  - "node-role.kubernetes.io/control-plane:NoExecute"

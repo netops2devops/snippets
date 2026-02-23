@@ -1,0 +1,20 @@
+# create a new address pool
+---
+apiVersion: cilium.io/v2alpha1
+kind: CiliumPodIPPool
+metadata:
+  name: demo-v6-pool
+spec:
+  ipv6:
+    cidrs:
+      - 2001:db8:ffff:ffff::/64
+    maskSize: 80
+
+# create a new namespace & wire it to pod ippool
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: demo
+  annotations:
+    ipam.cilium.io/ip-pool: demo-v6-pool

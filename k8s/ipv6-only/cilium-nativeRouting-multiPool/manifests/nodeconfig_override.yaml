@@ -1,0 +1,29 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumBGPNodeConfigOverride
+metadata:
+  name: control1
+spec:
+  bgpInstances:
+    - name: "instance-65000"
+      routerID: "192.168.2.100"
+
+---
+apiVersion: cilium.io/v2
+kind: CiliumBGPNodeConfigOverride
+metadata:
+  name: worker1
+spec:
+  bgpInstances:
+    - name: "instance-65000"
+      routerID: "192.168.2.101"
+
+---
+apiVersion: cilium.io/v2
+kind: CiliumBGPNodeConfigOverride
+metadata:
+  name: worker2
+spec:
+  bgpInstances:
+    - name: "instance-65000"
+      routerID: "192.168.2.102"
